@@ -24,6 +24,12 @@ The backend provides account, session, profile, and health endpoints. **The curr
 
 The Rescue Mode and Find Your Path flows are local prototype logic, not server-backed AI services. The Local Guide contains categories only; it does not provide verified business listings.
 
+## Deploy on Render
+
+Use the [Deploy to Render](https://render.com/deploy?repo=https://github.com/architru/Project-1) setup flow. Select the free plan to start. The Blueprint uses Node.js, runs `npm start`, and checks `/api/health`.
+
+**Prototype limitation:** this free setup does not provide persistent SQLite storage. Do not rely on account data surviving restarts or redeploys. Before enabling real account signup, move account storage to a managed persistent database or a paid persistent disk, and connect the frontend to the backend with a reviewed authentication integration.
+
 ## Deployment requirements
 
 Run this as a Node.js web service (not GitHub Pages). Use HTTPS, set `NODE_ENV=production`, set `TRUST_PROXY=1` only when behind a trusted reverse proxy, and attach persistent storage for the `data/` directory. Without persistent storage, account records may be lost on restart or redeploy.
