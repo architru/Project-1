@@ -1,0 +1,13 @@
+{
+  "name": "pathway-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PATHWAY prototype: auth backend (zero dependencies)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
