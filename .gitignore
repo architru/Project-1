@@ -155,3 +155,9 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# PATHWAY runtime database (never commit account data)
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
