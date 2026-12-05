@@ -7,7 +7,7 @@ services:
     buildCommand: npm install --omit=dev
     startCommand: npm start
     healthCheckPath: /api/health
-    autoDeployTrigger: commit
+    autoDeployTrigger: off
     envVars:
       - key: NODE_ENV
         value: production
