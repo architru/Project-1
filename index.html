@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PATHWAY — Your pocket mentor</title>
+<style>
+:root{--ink:#171a35;--muted:#747891;--bg:#f4f5fb;--card:#fff;--purple:#6655e8;--line:#e8e9f2;--shadow:0 18px 55px rgba(34,35,78,.09);--dark:#171936}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 8% 0%,#eeebff 0,transparent 35%),radial-gradient(ellipse at 100% 10%,#ffeaf2 0,transparent 28%),var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:-.12px}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1200px;margin:auto;padding:24px 28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:11px;font-weight:950;font-size:23px;letter-spacing:-1px}.logo{display:grid;place-items:center;width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#25284c,#6655e8 75%);color:white;font-size:22px;box-shadow:0 9px 22px #6655e84a}.tag{background:#eeecff;color:#6655d7;padding:7px 11px;border-radius:99px;font-size:10px;font-weight:900;letter-spacing:.7px}
+nav{display:flex;gap:5px;flex-wrap:wrap;background:#fff9;padding:6px;border:1px solid #fff;border-radius:16px;box-shadow:0 6px 25px #22254a0b}nav button{background:transparent;color:var(--muted);padding:10px 14px;border-radius:11px;font-weight:750;font-size:13px}nav button.active{background:var(--dark);color:white;box-shadow:0 6px 15px #1719362b}
+main{min-height:70vh}.hero{background:linear-gradient(120deg,#1d2042 0%,#36356f 52%,#6655e8 100%);color:white;border-radius:30px;padding:48px 46px;display:grid;grid-template-columns:1.4fr .7fr;gap:20px;align-items:center;overflow:hidden;position:relative;box-shadow:0 22px 55px #34326d30}.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff20;border-radius:50%;right:5%;top:-190px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}.eyebrow{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#c9c3ff;font-weight:900}.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.02;letter-spacing:-2.8px;margin:14px 0}.hero p{color:#e1e1f5;max-width:560px;font-size:16px}.hero-art{font-size:112px;text-align:center;filter:drop-shadow(0 14px 20px #090b2d66);z-index:1}.btn{padding:13px 19px;border-radius:13px;background:linear-gradient(135deg,#7869f4,#5c4bd8);color:white;font-weight:850;box-shadow:0 9px 22px #6655e83b;transition:transform .18s,box-shadow .18s}.btn:hover{transform:translateY(-2px);box-shadow:0 13px 26px #6655e84d}.btn:disabled{opacity:.65;cursor:wait;transform:none}.btn.secondary{background:#efedff;color:#5d4bd4;box-shadow:none}.btn.soft{background:#fff0f5;color:#bd4c78;box-shadow:none}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:34px 0 15px}.section-head h2{margin:0;font-size:24px;letter-spacing:-.8px}.section-head p{margin:3px 0 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#ffffffd9;border:1px solid #fff;border-radius:22px;padding:22px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}.module{min-height:195px;display:flex;flex-direction:column;align-items:flex-start;transition:transform .2s,box-shadow .2s}.module:hover{transform:translateY(-4px);box-shadow:0 23px 55px rgba(34,35,78,.13)}.module .emoji{font-size:31px;margin-bottom:13px;background:#f0eeff;border-radius:14px;padding:9px}.module h3{margin:0 0 6px;font-size:18px;letter-spacing:-.4px}.module p{margin:0 0 18px;color:var(--muted);font-size:14px;flex:1}.linkbtn{background:none;color:var(--purple);font-weight:850;padding:0}.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px}.stat{background:#fff;border:1px solid #ececf5;padding:14px 17px;border-radius:16px;min-width:145px;box-shadow:0 7px 22px #22254a08}.stat strong{display:block;font-size:23px;letter-spacing:-.8px}.stat span{font-size:12px;color:var(--muted)}
+.panel{background:#ffffffed;border:1px solid #fff;border-radius:27px;padding:30px;box-shadow:var(--shadow);max-width:900px;backdrop-filter:blur(12px)}.panel h1{margin:9px 0 8px;font-size:clamp(28px,4vw,36px);letter-spacing:-1.3px}.muted{color:var(--muted)}.choices{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0 23px}.choice{border:1px solid #e6e6f0;background:#fff;padding:11px 15px;border-radius:13px;color:#555b78;font-weight:750;transition:.16s}.choice:hover{border-color:#b9b1ff;background:#faf9ff}.choice.selected{border-color:var(--purple);background:#f0eeff;color:#5847cf;box-shadow:inset 0 0 0 1px var(--purple)}label{display:block;font-weight:850;margin:18px 0 7px;font-size:14px}input,textarea,select{width:100%;border:1px solid #dedfec;border-radius:13px;padding:13px;background:white;color:var(--ink);outline:none}input:focus,textarea:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 4px #7558e81a}textarea{min-height:88px;resize:vertical}.result{background:linear-gradient(135deg,#f7f5ff,#fff8fc);border:1px solid #e8e3ff;padding:20px;border-radius:19px;margin-top:20px}.result h3{margin:0 0 9px;font-size:19px}.result ol{padding-left:21px}.result li{margin:10px 0}.pill{display:inline-block;background:#f1efff;color:#6655d7;border-radius:99px;padding:6px 10px;font-size:10px;font-weight:900;letter-spacing:.65px}.listing{display:flex;gap:14px;align-items:flex-start}.listing .emoji{font-size:27px;background:#f2efff;padding:11px;border-radius:14px}.listing h3{margin:0 0 3px}.listing p{margin:0 0 8px;color:var(--muted);font-size:13px}.notice{background:#fff9e9;border:1px solid #f4e7bd;border-radius:15px;padding:14px 16px;color:#65552b;font-size:13px;margin-top:19px}.danger{background:#fff1f4;border:1px solid #ffd8e1;color:#8e304d}.footer{color:#9396a9;font-size:12px;text-align:center;padding:30px 10px}.hidden{display:none!important}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.chatline{padding:12px 14px;border-radius:15px;background:#f5f3ff;margin:10px 0}.chatline.user{background:#fff0f5;margin-left:15%}#resetStatus{margin-top:12px;font-size:12px}button:focus-visible{outline:3px solid #a79cff;outline-offset:3px}
+@media(max-width:780px){.app{padding:14px}.hero{grid-template-columns:1fr;padding:29px}.hero-art{font-size:76px}.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.panel{padding:20px}.section-head{align-items:flex-start;flex-direction:column}.brand{font-size:21px}.tag{font-size:9px}}
+</style>'''
+</head>
+<body><div class="app">
+<header><div class="brand"><div class="logo">↗</div>PATHWAY <span class="tag">YOUR POCKET MENTOR</span></div>
+<nav aria-label="Main navigation"><button class="active" data-page="home">Home</button><button data-page="rescue">Rescue Mode</button><button data-page="career">Find Your Path</button><button data-page="guide">Local Guide</button></nav></header>
+<main>
+<section id="home" class="page">
+<div class="hero"><div><div class="eyebrow">A little guidance goes a long way</div><h1>Find your way<br>forward. ✨</h1><p>For the moments school and coaching don't cover. Take a breath, explore what you're good at, and find your feet in a new city.</p><button class="btn" data-go="rescue">Start with a reset →</button></div><div class="hero-art">🧭🌈</div></div>
+<div class="section-head"><div><h2>What do you need today?</h2><p>Pick a path. You can switch whenever you like.</p></div></div>
+<div class="grid">
+<div class="card module"><div class="emoji">🫶</div><h3>Rescue Mode</h3><p>A quick, practical 60-second reset for exam stress, time overload, distractions, stage fear or FOMO.</p><button class="linkbtn" data-go="rescue">Get a reset →</button></div>
+<div class="card module"><div class="emoji">🪴</div><h3>Find Your Path</h3><p>Explore interests, strengths and hobby-to-career possibilities with small next steps.</p><button class="linkbtn" data-go="career">Explore careers →</button></div>
+<div class="card module"><div class="emoji">📍</div><h3>Newcomer Local Guide</h3><p>Discover useful places for students and artists settling into a new city.</p><button class="linkbtn" data-go="guide">Explore places →</button></div>
+</div>
+<div class="section-head"><div><h2>Your PATHWAY snapshot</h2><p>This demo keeps your entries in this browser only.</p></div></div>
+<div class="stats"><div class="stat"><strong id="resetsCount">0</strong><span>Resets completed</span></div><div class="stat"><strong id="plansCount">0</strong><span>Career plans created</span></div><div class="stat"><strong>3</strong><span>Ways to move forward</span></div></div>
+</section>
+<section id="rescue" class="page hidden"><div class="panel"><span class="pill">MODULE 01 · RESCUE MODE</span><h1>A small pause. A clearer next step. 🫶</h1><p class="muted">Choose what is happening and the voice that feels most useful. PATHWAY will build a guided reset from reviewed, offline support steps. No message is sent to an AI service. This is not therapy.</p>
+<div class="pill" style="margin:12px 0 8px">✦ ADAPTIVE GUIDANCE · WORKS OFFLINE</div><label>What's on your mind?</label><div class="choices" id="feelings"><button class="choice selected" data-value="Exam Stress">📚 Exam Stress</button><button class="choice" data-value="Time Overload">⏰ Time Overload</button><button class="choice" data-value="Distracted">📱 Distracted</button><button class="choice" data-value="Stage Fear">🎤 Stage Fear</button><button class="choice" data-value="FOMO">🌐 FOMO</button></div>
+<label>Choose your mentor persona</label><div class="choices" id="personas"><button class="choice selected" data-value="Big Brother">🧢 Big Brother</button><button class="choice" data-value="Cool Friend">😎 Cool Friend</button><button class="choice" data-value="Calm Support">🌿 Calm Support</button></div>
+<p class="muted" id="privacyNote">Your selections stay on this device in this demo. No chat text is collected, transmitted or stored.</p><button class="btn" id="makeReset">Build my 60-second reset →</button><div id="resetStatus" class="muted" role="status" aria-live="polite"></div><div id="resetResult" class="result hidden" aria-live="polite"></div>
+<div class="notice danger"><strong>Need more than a quick reset?</strong> PATHWAY is not an emergency service or a substitute for a trusted adult or qualified professional. If you feel unsafe or overwhelmed, tell a trusted adult now. If you need more support, contact a trusted adult, teacher or counsellor. If there is immediate danger, contact local emergency services.</div></div></section>
+<section id="career" class="page hidden"><div class="panel"><span class="pill">MODULE 02 · FIND YOUR PATH</span><h1>Your interests are clues. 🌱</h1><p class="muted">A short reflection can help you explore directions. This first prototype gives a structured starter roadmap, not a definitive career assessment.</p>
+<label>What do you enjoy doing?</label><textarea id="enjoy" placeholder="e.g. drawing, solving puzzles, coding, explaining ideas, sports…"></textarea>
+<label>What are you good at, or learning to do?</label><textarea id="strengths" placeholder="e.g. patience, visual thinking, maths, teamwork…"></textarea>
+<label>What would you like to explore?</label><div class="choices" id="interests"><button class="choice" data-value="Art & design">🎨 Art & design</button><button class="choice" data-value="Coding & technology">💻 Coding & technology</button><button class="choice" data-value="Sports & fitness">⚽ Sports & fitness</button><button class="choice" data-value="Video & storytelling">🎬 Video & storytelling</button><button class="choice" data-value="Science & research">🔬 Science & research</button><button class="choice" data-value="Business & people">💡 Business & people</button></div>
+<label>What drains you or feels difficult?</label><input id="drains" placeholder="Optional — e.g. long presentations, repetitive tasks">
+<button class="btn" id="makePlan">Create my starter roadmap →</button><div id="careerResult" class="result hidden" aria-live="polite"></div>
+<div class="notice">Tip: explore more than one direction. Talk with teachers, family members or people working in fields that interest you before making big decisions.</div></div></section>
+<section id="guide" class="page hidden"><div class="panel"><span class="pill">MODULE 03 · NEWCOMER LOCAL GUIDE</span><h1>Make a new city feel familiar. 📍</h1><p class="muted">The pitch starts with Kota and two modes: Student and Artist. Listings below are clearly marked as demo placeholders until personally verified.</p>
+<div class="two"><div><label>Your city</label><input id="city" value="Kota, Rajasthan"></div><div><label>I'm exploring as a…</label><select id="guideMode"><option>Student</option><option>Artist</option></select></div></div>
+<div class="section-head"><div><h2>Places to discover</h2><p id="guideSubtitle">Student-friendly categories for Kota.</p></div></div>
+<div class="grid" id="placeList"></div>
+<div class="notice"><strong>Local data status:</strong> These are category examples, not verified business recommendations. No real venue, address, opening time or safety claim is invented. Add 10–15 personally checked Kota listings before presenting this as a live local guide.</div>
+</div></section>
+</main><div class="footer">PATHWAY · NIC 2.0 prototype · Built from the Stage 1 idea pitch · Demo data only</div></div>
+<script>
+const pages=[...document.querySelectorAll('.page')];
+function go(id){pages.forEach(p=>p.classList.toggle('hidden',p.id!==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+function selectOne(container){container.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{container.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}));}
+selectOne(document.getElementById('feelings'));selectOne(document.getElementById('personas'));
+const getSelected=id=>document.querySelector('#'+id+' .choice.selected')?.dataset.value;
+let resets=0,plans=0;const updateStats=()=>{document.getElementById('resetsCount').textContent=resets;document.getElementById('plansCount').textContent=plans};
+const resetButton=document.getElementById('makeReset');
+const resetResult=document.getElementById('resetResult');
+const resetStatus=document.getElementById('resetStatus');
+const supportLibrary={
+'Exam Stress':[
+ {pause:'Let your shoulders settle. Take one comfortable breath, without forcing it.',reframe:'You do not have to solve the whole syllabus in this moment. One small, useful step is enough to begin.',next:'Pick one topic. Spend 10 minutes reviewing its key idea, then try one practice question.',follow:'If starting feels difficult, write down the exact question you are stuck on and take it to a teacher or classmate.'},
+ {pause:'Place both feet on the floor and look at one object near you for a few seconds.',reframe:'A difficult chapter is a challenge to work through, not a measure of your worth.',next:'Make a tiny plan: choose the first task, the time you will start, and what “finished” means.',follow:'Try a short revision round: read one worked example, cover it, and explain the main steps in your own words.'},
+ {pause:'Give yourself a short pause from the book or screen. Let your eyes rest.',reframe:'You can make progress without feeling completely confident first.',next:'Choose the easiest useful question in the topic and work through it carefully.',follow:'If pressure is building, take a proper break and tell someone you trust what feels hardest right now.'}
+],
+'Time Overload':[
+ {pause:'Pause for a moment. Relax your hands and take a slow, comfortable breath.',reframe:'A long task list is not a command to do everything at once.',next:'Write down your tasks, then choose just one important task to begin for 10 minutes.',follow:'Put the remaining tasks into “today”, “later” and “ask for help”. You only need to act on the first group now.'},
+ {pause:'Look away from your screen and notice three things around you.',reframe:'You can make the day more manageable by deciding what can wait.',next:'Choose the smallest first step of one task and do only that step.',follow:'If deadlines conflict, ask a teacher or trusted adult to help you decide what genuinely needs priority.'},
+ {pause:'Take a brief pause before making another plan.',reframe:'A realistic plan is more useful than a perfect plan that leaves no room to rest.',next:'Set a 10-minute timer for one task, then check what is still left.',follow:'Choose one task to postpone or simplify. Leave a little room for meals, rest and unexpected things.'}
+],
+'Distracted':[
+ {pause:'Stop for a moment and notice what pulled your attention away, without judging yourself.',reframe:'Distraction is information about your environment or energy. It does not mean you cannot focus.',next:'Move one distraction out of reach and work on one small task for 10 minutes.',follow:'Try a different setup: clear just the space you need, keep one tab open, and decide what you will do first.'},
+ {pause:'Take your eyes off the screen for a few seconds and reset your posture.',reframe:'You do not need perfect focus. You only need a manageable starting point.',next:'Write one sentence describing the task, then begin its first two minutes.',follow:'If you are tired, take a proper screen break. After that, return to one clearly defined task.'},
+ {pause:'Notice your surroundings and take one comfortable breath.',reframe:'Starting again is part of focusing. You have not ruined the session.',next:'Choose one task and hide or silence one source of interruption for a short period.',follow:'Ask someone nearby for a quiet 10-minute window, or move to a calmer study spot if one is available.'}
+],
+'Stage Fear':[
+ {pause:'Let your shoulders relax and breathe out comfortably. There is no need to rush.',reframe:'You do not need to perform perfectly. Sharing one idea clearly is a good start.',next:'Practise your opening two sentences once, slowly, on your own or with someone supportive.',follow:'Break the presentation into three points. Practise only the first point, then take a short pause.'},
+ {pause:'Plant both feet comfortably and look at a steady point in the room.',reframe:'Feeling nervous before speaking is common. It does not decide how your presentation will go.',next:'Write one sentence you want the audience to remember. Use it as your anchor.',follow:'Try a practice run with one trusted person and ask for one kind, specific suggestion.'},
+ {pause:'Take a moment to settle. You can speak at your own pace.',reframe:'The audience needs your message, not a flawless performance.',next:'Read your first few lines aloud once, then mark where you want to pause.',follow:'Prepare a simple opening line and one note card with your main points. You do not have to memorise everything.'}
+],
+'FOMO':[
+ {pause:'Take a short pause from the feed and notice what is happening around you.',reframe:'You are seeing selected moments of other people’s lives, not the whole picture.',next:'Choose one thing that matters to you today and give it 10 minutes of attention.',follow:'Mute or step away from one noisy feed for a little while, and reconnect with an activity you chose for yourself.'},
+ {pause:'Put your device down briefly, if that is comfortable, and take a breath.',reframe:'Someone else’s timeline does not have to become your timetable.',next:'Name one thing you want from today, then take one small step toward it.',follow:'Message a friend to make a simple plan, or spend a little time on something you enjoy offline.'},
+ {pause:'Look around and notice one thing you appreciate in your present moment.',reframe:'Missing one event or update does not mean you are falling behind in life.',next:'Choose whether checking the update can wait. If it can, return to the task or person in front of you.',follow:'Take a short break from comparisons and do one thing that reflects your own interests.'}
+]};
+const personaIntro={
+'Big Brother':'Straight talk, with support: take this one step at a time.',
+'Cool Friend':'No judgement. Let’s make this feel a little more manageable.',
+'Calm Support':'A gentle reminder: you deserve patience while you work through this.'
+};
+let challengeRuns={};
+function makeEl(tag, text, className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;}
+function showSupport(){
+ resetResult.replaceChildren();
+ resetResult.append(makeEl('h3','Let’s bring a real person into this.'));
+ resetResult.append(makeEl('p','You do not have to manage a difficult moment alone. If possible, speak with a trusted adult, parent or guardian, teacher, school counsellor or another qualified person you feel safe approaching.'));
+ resetResult.append(makeEl('p','You could say: “I’m having a hard time and could use some support. Can you stay with me and help me work out what to do next?”'));
+ resetResult.append(makeEl('p','If there is immediate danger, contact local emergency services or go to a nearby trusted adult now.'));
+ resetResult.classList.remove('hidden');
+}
+function renderReset(challenge,persona,step){
+ resetResult.replaceChildren();
+ const title=makeEl('h3',`Your 60-second reset · ${challenge}`);resetResult.append(title);
+ resetResult.append(makeEl('p',`${persona}: ${personaIntro[persona]}`));
+ const list=document.createElement('ol');
+ for(const [label,value] of [['Pause',step.pause],['Reframe',step.reframe],['One next action',step.next]]){
+  const li=document.createElement('li');const strong=makeEl('strong',label+': ');li.append(strong,document.createTextNode(value));list.append(li);
+ }
+ resetResult.append(list);
+ resetResult.append(makeEl('p','This is general wellbeing guidance, not therapy or emergency care. You can choose another next step below.','muted'));
+ const actions=makeEl('div',undefined,'choices');
+ const helped=makeEl('button','That helped ✓','choice');helped.type='button';helped.onclick=()=>{resetResult.replaceChildren(makeEl('h3','Good work taking a moment for yourself.'));resetResult.append(makeEl('p','Keep the next step small. You can return to PATHWAY whenever you want another practical reset.'));resetResult.append(makeEl('button','Make another reset →','btn secondary'));resetResult.lastChild.onclick=()=>{resetResult.classList.add('hidden');resetStatus.textContent='Choose a challenge or persona to begin again.';};};
+ const stuck=makeEl('button','I’m still stuck','choice');stuck.type='button';stuck.onclick=()=>{const next=step.follow;resetResult.replaceChildren(makeEl('h3','Let’s make the next step smaller.'));resetResult.append(makeEl('p',next));resetResult.append(makeEl('p','If this keeps feeling difficult, consider talking with someone you trust.','muted'));resetResult.append(makeEl('button','Talk to a trusted person','btn soft'));resetResult.lastChild.onclick=showSupport;};
+ const another=makeEl('button','Give me another idea','choice');another.type='button';another.onclick=()=>{const variants=supportLibrary[challenge],idx=(challengeRuns[challenge]||0)%variants.length;challengeRuns[challenge]=(challengeRuns[challenge]||0)+1;renderReset(challenge,persona,variants[idx]);};
+ const human=makeEl('button','I want human support','choice');human.type='button';human.onclick=showSupport;
+ actions.append(helped,stuck,another,human);resetResult.append(actions);
+ resetResult.classList.remove('hidden');
+}
+resetButton.onclick=()=>{
+ const challenge=getSelected('feelings'),persona=getSelected('personas');
+ if(!supportLibrary[challenge]||!personaIntro[persona])return;
+ const variants=supportLibrary[challenge],idx=(challengeRuns[challenge]||0)%variants.length;
+ challengeRuns[challenge]=(challengeRuns[challenge]||0)+1;
+ renderReset(challenge,persona,variants[idx]);
+ resets++;updateStats();resetStatus.textContent='Adaptive offline guidance · no AI service or external API used.';
+};
+const interestContainer=document.getElementById('interests');selectOne(interestContainer);
+document.getElementById('makePlan').onclick=()=>{const enjoy=document.getElementById('enjoy').value.trim(),strength=document.getElementById('strengths').value.trim(),drains=document.getElementById('drains').value.trim(),interest=getSelected('interests');if(!enjoy&&!strength&&!interest){alert('Add an interest, strength or activity first so the roadmap has a starting point.');return;}plans++;updateStats();const result=document.getElementById('careerResult');result.classList.remove('hidden');result.innerHTML=`<h3>Your exploration roadmap 🌱</h3><p><strong>Starting clues:</strong> ${[interest,enjoy,strength].filter(Boolean).map(escapeHTML).join(' · ')||'Your reflections'}</p><ol><li><strong>Explore:</strong> Find two beginner-friendly videos, articles or free courses about ${escapeHTML(interest||'this area')}.</li><li><strong>Try:</strong> Make one tiny project or practice sample this week. Keep it small enough to finish.</li><li><strong>Reflect:</strong> Note what felt energising, what was difficult${drains?(' (you mentioned: '+escapeHTML(drains)+')'):''}, and what you want to learn next.</li><li><strong>Connect:</strong> Ask a teacher, mentor or trusted adult to help you find someone with experience in this field.</li></ol><p><strong>Next check-in:</strong> After trying the activity, write down what you enjoyed and what you would change.</p><button class="btn secondary" onclick="window.print()">Print / save this roadmap</button>`};
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const categories={Student:[['☕','Study cafés','Quiet places to study or revise'],['🥗','Healthy meal spots','Affordable, nourishing meal options'],['📚','Bookshops','Books, stationery and study supplies'],['🧑‍🤝‍🧑','Student essentials','Useful services for newcomers']],Artist:[['🎨','Art-supply stores','Materials for drawing, painting and making'],['🖼️','Creative spaces','Places to learn, practise or exhibit'],['☕','Work-friendly cafés','A change of scene for creative work'],['📚','Bookshops','Art, design and inspiration books']]};
+function renderPlaces(){const mode=document.getElementById('guideMode').value,city=document.getElementById('city').value.trim()||'your city';document.getElementById('guideSubtitle').textContent=mode+' categories for '+city+'.';document.getElementById('placeList').innerHTML=categories[mode].map(x=>`<div class="card listing"><div class="emoji">${x[0]}</div><div><h3>${x[1]}</h3><p>${x[2]}</p><span class="pill">Category · listings to verify</span></div></div>`).join('');}
+document.getElementById('guideMode').onchange=renderPlaces;document.getElementById('city').oninput=renderPlaces;renderPlaces();
+</script></body></html>
